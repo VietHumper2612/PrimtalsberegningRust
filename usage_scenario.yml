@@ -1,0 +1,18 @@
+---
+name: Simple Rust Test
+author: Theis Jensen
+description: Simple Rust application for Green Metrics Tool testing
+
+services:
+  rust-app:
+    build: .
+    container_name: primtalsberegningrust
+    command: sleep infinity
+
+flow:
+  - name: Run prime calculation
+    container: primtalsberegningrust
+    commands:
+      - type: console
+        command: ./target/release/PrimtalsberegningRust 10000000
+        note: Calculate primes up to 10000000
